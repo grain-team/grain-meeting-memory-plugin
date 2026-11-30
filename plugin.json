@@ -1,0 +1,51 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "meeting-memory-by-grain",
+  "version": "0.2.0",
+  "description": "Turn Grain meeting recordings into answers, follow-ups, prep, patterns, and shareable work product. Catch up on what changed, find the source behind a claim or decision, recover commitments, prepare for meetings, spot patterns across conversations, and draft evidence-backed briefs, updates, and emails.",
+  "author": {
+    "name": "Grain",
+    "url": "https://grain.com"
+  },
+  "homepage": "https://grain.com",
+  "repository": "https://github.com/grain-team/grain-meeting-memory-plugin",
+  "license": "MIT",
+  "keywords": [
+    "meetings",
+    "meeting-memory",
+    "transcripts",
+    "follow-ups",
+    "meeting-prep",
+    "customer-conversations",
+    "grain"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Meeting Memory by Grain",
+        "shortDescription": "Cited answers from meetings",
+        "longDescription": "Meeting Memory turns your Grain recordings into answers you can trust, follow-ups you can send, and prep you can walk in with, cited back to the source meeting every time.\n\nAsk what was said or decided, where an account or project stands, what you owe and what others owe you, or for a brief before your next call. Draft follow-up emails, recaps, and updates from what actually happened in the meeting.\n\nAnswers cite the meeting, date, speaker, and link. Meeting Memory reads your Grain workspace with your own account and sees only what you can see in Grain. It never creates clips, tags meetings, or writes anywhere without your confirmation.\n\nRequires a Grain account. The free plan is enough.",
+        "developerName": "Grain",
+        "category": "Productivity",
+        "capabilities": [
+          "Search meetings",
+          "Read notes and transcripts",
+          "Read action items"
+        ],
+        "websiteURL": "https://grain.com",
+        "supportURL": "https://support.grain.com",
+        "privacyPolicyURL": "https://grain.com/privacy-policy",
+        "termsOfServiceURL": "https://grain.com/terms",
+        "defaultPrompt": [
+          "Write the follow-up email for my call this morning.",
+          "What are my open action items?",
+          "Prep me for my next customer meeting."
+        ],
+        "brandColor": "#009A51",
+        "brandColorDark": "#00D771",
+        "composerIcon": "./assets/logo.svg",
+        "logo": "./assets/logo.svg"
+      }
+    }
+  }
+}

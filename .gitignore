@@ -6,3 +6,6 @@ evals/results/
 
 # Internal working docs — never commit; this repo becomes public at submission
 internal/
+
+# Build output (scripts/build-chatgpt-zips.py)
+dist/
