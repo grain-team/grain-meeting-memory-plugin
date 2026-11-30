@@ -1,0 +1,5 @@
+interface:
+  display_name: "What Did We Say"
+  short_description: "Verify what meetings actually established"
+  brand_color: "#00B96C"
+  default_prompt: "Use $what-did-we-say to verify what was decided about this topic."

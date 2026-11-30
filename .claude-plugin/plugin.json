@@ -1,12 +1,16 @@
 {
   "name": "meeting-memory-by-grain",
   "displayName": "Meeting Memory by Grain",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Turn Grain meeting recordings into answers, follow-ups, prep, patterns, and shareable work product. Catch up on what changed, find the source behind a claim or decision, recover commitments, prepare for meetings, spot patterns across conversations, and draft evidence-backed briefs, updates, and emails.",
   "author": {
-    "name": "Grain"
+    "name": "Grain",
+    "url": "https://grain.com"
   },
   "homepage": "https://grain.com",
+  "repository": "https://github.com/grain-team/grain-meeting-memory-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://grain.com/privacy-policy",
   "keywords": [
     "meetings",
     "meeting-memory",

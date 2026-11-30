@@ -1,0 +1,5 @@
+interface:
+  display_name: "Voice of Customer"
+  short_description: "Find cross-customer themes and evidence"
+  brand_color: "#00B96C"
+  default_prompt: "Use $voice-of-customer to summarize what customers are saying this week."

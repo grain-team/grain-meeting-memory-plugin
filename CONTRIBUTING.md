@@ -18,9 +18,11 @@ python3 scripts/build-chatgpt-zips.py
 
 This writes to `dist/chatgpt/` (gitignored):
 
-- `meeting-memory-by-grain-<version>.zip` — the plugin package. Upload it at [platform.openai.com/plugins](https://platform.openai.com/plugins) through **With MCP**, both for the first submission and for every later change to skills or listing metadata.
+- `<name>-<version>.zip` — the plugin package, named after `name` in `plugin.json`. Upload it at [platform.openai.com/plugins](https://platform.openai.com/plugins) through **With MCP**, both for the first submission and for every later change to skills or listing metadata.
 - `skills/<skill>.zip` — one standalone skill each, for trying a skill in ChatGPT via Skills → Add → Upload from your computer. These carry no MCP config, so the Grain app must already be connected.
 
-The package is described by `plugin.json` (identity and the ChatGPT listing, under `extensions.com.openai.interface`) and `mcp.json` (the Grain server and its OAuth declaration). Bump `version` in `plugin.json` together with the Claude and Cursor manifests; the build fails if they drift, and the portal rejects an update that reuses a published version.
+The package is described by `plugin.json` (identity and the ChatGPT listing, under `extensions.com.openai.interface`) and `mcp.json` (the Grain server and its OAuth declaration). The ChatGPT package is versioned on its own, separately from the Claude and Cursor manifests. Bump `version` in `plugin.json` for every upload; the portal rejects an update that reuses a published version. `name` is the id the portal assigned to the published plugin, and an upload under any other name is rejected. The listing fields mirror what is live, so change them only when you mean to change the listing.
+
+Each skill's ChatGPT listing (display name, short description, default prompt) lives in `skills/<skill>/agents/openai.yaml`. Other clients ignore that file.
 
 Skills are edited once, in `skills/` and `references/`. The build copies the playbooks each skill cites into that skill's own `references/` and rewrites the "plugin's root directory" sentence in its `SKILL.md` to match, so keep that sentence's wording intact.

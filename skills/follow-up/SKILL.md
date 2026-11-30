@@ -24,3 +24,4 @@ Read first, from this plugin's root directory (two levels above this `SKILL.md`)
 
 - External audiences: no Grain links unless the user confirms they're shareable; no internal candor.
 - Multi-meeting artifacts state their coverage ("covers the three Acme calls since June 10").
+- Never send, post, file a ticket, or write to another system without explicit confirmation.

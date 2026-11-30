@@ -48,7 +48,30 @@
       "name": "pattern-question",
       "prompt": "What keeps coming up as a blocker in our sales calls?",
       "expect": [
-        "what-did-we-say"
+        "what-did-we-say",
+        "voice-of-customer"
+      ]
+    },
+    {
+      "name": "scoped-pattern",
+      "prompt": "What objections keep coming up in our calls with Acme?",
+      "expect": [
+        "what-did-we-say",
+        "where-things-stand"
+      ]
+    },
+    {
+      "name": "voc-feature-requests",
+      "prompt": "What feature requests are customers bringing up most this quarter?",
+      "expect": [
+        "voice-of-customer"
+      ]
+    },
+    {
+      "name": "voc-weekly-digest",
+      "prompt": "Put together this week's customer insights digest.",
+      "expect": [
+        "voice-of-customer"
       ]
     },
     {
