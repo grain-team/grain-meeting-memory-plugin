@@ -69,12 +69,15 @@ One set of skills and one MCP config serve every client. Each client reads only 
 | Claude Code, claude.ai | `.claude-plugin/plugin.json` | `.mcp.json` | all of `skills/` |
 | Cursor, Grok Bot | `.cursor-plugin/plugin.json` | `.mcp.json` (via `mcpServers`) | all of `skills/` |
 | Grok Build | `.claude-plugin/plugin.json` (accepted natively) | `.mcp.json` | all of `skills/` |
+| ChatGPT, Codex | `plugin.json` | `mcp.json` | all of `skills/`, packaged by `scripts/build-chatgpt-zips.py` |
 
 Skills reference the shared playbooks in `references/` by path relative to the plugin root, so they read the same way in every client.
 
+ChatGPT is the exception: it takes an uploaded ZIP and handles each skill as its own bundle, so the build script copies the playbooks a skill cites into that skill's folder. See [CONTRIBUTING.md](CONTRIBUTING.md#building-the-chatgpt-package).
+
 ## Network and credentials
 
-The plugin makes requests to exactly one endpoint, Grain's hosted MCP server at `https://api.grain.com/_/mcp`, over HTTPS. Authentication is OAuth 2.1 with PKCE and dynamic client registration, discovered from the server's `.well-known` metadata; no API keys, secrets, or environment variables are shipped or required. The plugin contains no hooks, scripts, or binaries.
+The plugin makes requests to exactly one endpoint, Grain's hosted MCP server at `https://api.grain.com/_/mcp`, over HTTPS. Authentication is OAuth 2.1 with PKCE and dynamic client registration, discovered from the server's `.well-known` metadata; no API keys, secrets, or environment variables are shipped or required. The plugin contains no hooks or binaries, and nothing in it runs on your machine; `scripts/` and `evals/` are maintainer tooling.
 
 ## Privacy
 
