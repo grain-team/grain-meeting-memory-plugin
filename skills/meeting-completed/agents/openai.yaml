@@ -1,0 +1,5 @@
+interface:
+  display_name: "Meeting Completed"
+  short_description: "Turn a finished meeting into next moves"
+  brand_color: "#00B96C"
+  default_prompt: "Use $meeting-completed to turn my most recent Grain meeting into next steps."
