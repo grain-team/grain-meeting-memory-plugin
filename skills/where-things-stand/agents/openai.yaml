@@ -1,0 +1,5 @@
+interface:
+  display_name: "Where Things Stand"
+  short_description: "Reconstruct current account or project state"
+  brand_color: "#00B96C"
+  default_prompt: "Use $where-things-stand to catch me up on this account."

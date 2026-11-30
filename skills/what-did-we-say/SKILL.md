@@ -1,6 +1,6 @@
 ---
 name: what-did-we-say
-description: Answer from the Grain meeting record with cited evidence. Use when the user asks what was said or decided and why, whether someone actually said or agreed to something, or what keeps coming up across meetings.
+description: Answer from the Grain meeting record with cited evidence. Use when the user asks what was said or decided and why, whether someone actually said or agreed to something, or what keeps coming up within specific meetings, an account, or a project. Use voice-of-customer instead for patterns across many customers.
 argument-hint: "<question, claim to verify, or theme>"
 ---
 
@@ -28,4 +28,4 @@ My read: (only if interpretation is needed)
 
 **Verification** — "did she actually agree to that?" Per-claim verdicts per the evidence playbook. Done when every claim in question has a verdict: supported, contradicted, or not found.
 
-**Patterns** — "what keeps coming up?" Denominators and strength grading per the evidence playbook. "Looks like a one-off so far" is a good answer.
+**Patterns** — "what keeps coming up?" Denominators and strength grading per the evidence playbook. "Looks like a one-off so far" is a good answer. This mode covers named meetings, an account, or a project; broad cross-customer research belongs to `voice-of-customer`.

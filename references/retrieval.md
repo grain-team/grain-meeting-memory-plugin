@@ -13,6 +13,7 @@ An unauthenticated connector is not a dead end — never answer with "authorize 
    - Cursor — the MCP settings panel → grain → sign in
    - Grok Bot — **Connect apps** → Grain → sign in
    - Grok Build — `/mcp`, then sign in to grain
+   - ChatGPT — the Grain plugin's connection controls → connect or reconnect
 
    Then hold their question and run it in this same conversation the moment they say they're connected.
 3. **If Grain shows as connected but calls still fail unauthorized**, the stored token is stale. In the same place the client lists Grain, **Disconnect**, then **Connect** again, then retry the held question.

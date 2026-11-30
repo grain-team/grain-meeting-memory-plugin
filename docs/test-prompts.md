@@ -17,6 +17,13 @@ Real-work prompts per skill. Use your own accounts/names. For each run, note: di
 - "What keeps coming up as a blocker in our sales calls?"
 - Ask about something you know is NOT in any meeting — it should say "not found," not improvise.
 
+## voice-of-customer
+
+- "What feature requests are customers bringing up most this quarter?"
+- "Put together this week's customer insights digest."
+- "What are customers saying about [topic] over the last month?" (Check the counts: unique customers, not mentions.)
+- Ask about one account only — it should route to `where-things-stand` or `what-did-we-say`, not here.
+
 ## where-things-stand
 
 - "Where are we with [account]?"

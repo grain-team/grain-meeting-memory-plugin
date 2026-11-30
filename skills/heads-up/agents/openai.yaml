@@ -1,0 +1,5 @@
+interface:
+  display_name: "Heads Up"
+  short_description: "Surface material context from Grain"
+  brand_color: "#00B96C"
+  default_prompt: "Use $heads-up to check this customer draft against relevant Grain meeting history."

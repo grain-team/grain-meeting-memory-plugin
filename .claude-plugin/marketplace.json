@@ -8,8 +8,10 @@
     {
       "name": "meeting-memory-by-grain",
       "source": "./",
-      "version": "0.2.0",
-      "description": "Turn Grain meeting recordings into answers, follow-ups, prep, patterns, and shareable work product."
+      "version": "0.3.0",
+      "description": "Turn Grain meeting recordings into answers, follow-ups, prep, patterns, and shareable work product.",
+      "category": "productivity",
+      "homepage": "https://grain.com"
     }
   ]
 }

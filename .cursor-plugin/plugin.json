@@ -1,7 +1,7 @@
 {
   "name": "meeting-memory-by-grain",
   "displayName": "Meeting Memory by Grain",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Turn Grain meeting recordings into cited answers, sendable follow-ups, meeting prep, and a ledger of open commitments. Searches your Grain notes and transcripts, recovers what was said and decided, and drafts evidence-backed emails, updates, and briefs. Sign in with your Grain account on first use.",
   "author": {
     "name": "Grain"

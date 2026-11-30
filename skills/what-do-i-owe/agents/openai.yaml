@@ -1,0 +1,5 @@
+interface:
+  display_name: "What Do I Owe"
+  short_description: "Recover commitments across Grain meetings"
+  brand_color: "#00B96C"
+  default_prompt: "Use $what-do-i-owe to find my open commitments from recent meetings."

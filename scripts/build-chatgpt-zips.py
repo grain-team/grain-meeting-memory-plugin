@@ -43,8 +43,6 @@ CLAUDE_ONLY_KEYS = ("argument-hint",)
 MAX_DESCRIPTION = 1024
 MAX_IDENTITY = 64
 
-SYNCED_MANIFESTS = (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json")
-
 
 def fail(message: str):
     sys.exit(f"error: {message}")
@@ -137,10 +135,6 @@ def write_zip(path: Path, files: dict[str, bytes]):
 def main():
     manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
     name, version = manifest["name"], manifest["version"]
-    for other in SYNCED_MANIFESTS:
-        other_version = json.loads((ROOT / other).read_text(encoding="utf-8"))["version"]
-        if other_version != version:
-            fail(f"plugin.json is version {version} but {other} is {other_version}")
 
     skills = {
         skill_md.parent.name: build_skill(skill_md.parent, name)

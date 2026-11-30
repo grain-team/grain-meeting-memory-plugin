@@ -16,6 +16,7 @@ No commands to learn — just talk about your work:
 - *"What are my open action items?"*
 - *"Prep me for my 2pm with Jordan."*
 - *"What keeps coming up in our sales calls?"*
+- *"What feature requests are customers bringing up this quarter?"*
 
 ## What makes it different
 
