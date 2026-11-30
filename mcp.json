@@ -3,14 +3,7 @@
   "mcpServers": {
     "grain": {
       "type": "streamable-http",
-      "url": "https://api.grain.com/_/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth"
-          }
-        }
-      }
+      "url": "https://api.grain.com/_/mcp"
     }
   }
 }
