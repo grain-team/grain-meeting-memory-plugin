@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prep Me"
+  short_description: "Prepare for conversations using Grain"
+  brand_color: "#00B96C"
+  default_prompt: "Use $prep-me to prepare me for my next conversation with this account."

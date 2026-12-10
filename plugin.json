@@ -1,10 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "meeting-memory-by-grain",
-  "version": "0.2.0",
-  "description": "Turn Grain meeting recordings into answers, follow-ups, prep, patterns, and shareable work product. Catch up on what changed, find the source behind a claim or decision, recover commitments, prepare for meetings, spot patterns across conversations, and draft evidence-backed briefs, updates, and emails.",
+  "name": "app-6a025f63da4081918e377c25a7481614",
+  "version": "2.1.0",
+  "description": "Grain records and transcribes your meetings across Google Meet, Zoom, Microsoft Teams, and Webex, then generates enriched transcripts, AI-powered notes, action items, coaching scorecards, and more. The Grain MCP connector gives ChatGPT direct access to your meeting library, transcripts, notes, and CRM deal data. Use Grain + ChatGPT to get your next steps done faster,  find critical conversations semantically, analyze customer feedback patterns, generate deal health reports, draft follow-up emails grounded in what was actually said, and coach your sales team. Also includes 9 pre-built MCP Prompts for structured reporting workflows like Voice of Customer, SPICED analysis, and pipeline intelligence.",
   "author": {
-    "name": "Grain",
+    "name": "Grain Intelligence, Inc.",
     "url": "https://grain.com"
   },
   "homepage": "https://grain.com",
@@ -17,34 +17,35 @@
     "follow-ups",
     "meeting-prep",
     "customer-conversations",
+    "voice-of-customer",
     "grain"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Meeting Memory by Grain",
-        "shortDescription": "Cited answers from meetings",
-        "longDescription": "Meeting Memory turns your Grain recordings into answers you can trust, follow-ups you can send, and prep you can walk in with, cited back to the source meeting every time.\n\nAsk what was said or decided, where an account or project stands, what you owe and what others owe you, or for a brief before your next call. Draft follow-up emails, recaps, and updates from what actually happened in the meeting.\n\nAnswers cite the meeting, date, speaker, and link. Meeting Memory reads your Grain workspace with your own account and sees only what you can see in Grain. It never creates clips, tags meetings, or writes anywhere without your confirmation.\n\nRequires a Grain account. The free plan is enough.",
-        "developerName": "Grain",
-        "category": "Productivity",
         "capabilities": [
-          "Search meetings",
-          "Read notes and transcripts",
-          "Read action items"
+          "Search meetings and transcripts",
+          "Read notes, transcripts, and action items",
+          "Read deals and coaching feedback",
+          "Create clips and stories"
         ],
-        "websiteURL": "https://grain.com",
-        "supportURL": "https://support.grain.com",
-        "privacyPolicyURL": "https://grain.com/privacy-policy",
-        "termsOfServiceURL": "https://grain.com/terms",
+        "category": "Productivity",
         "defaultPrompt": [
           "Write the follow-up email for my call this morning.",
           "What are my open action items?",
           "Prep me for my next customer meeting."
         ],
-        "brandColor": "#009A51",
-        "brandColorDark": "#00D771",
-        "composerIcon": "./assets/logo.svg",
-        "logo": "./assets/logo.svg"
+        "developerName": "Grain Intelligence, Inc.",
+        "displayName": "Grain",
+        "longDescription": "Grain records and transcribes your meetings across Google Meet, Zoom, Microsoft Teams, and Webex, then generates enriched transcripts, AI-powered notes, action items, coaching scorecards, and more. The Grain MCP connector gives ChatGPT direct access to your meeting library, transcripts, notes, and CRM deal data. Use Grain + ChatGPT to get your next steps done faster,  find critical conversations semantically, analyze customer feedback patterns, generate deal health reports, draft follow-up emails grounded in what was actually said, and coach your sales team. Also includes 9 pre-built MCP Prompts for structured reporting workflows like Voice of Customer, SPICED analysis, and pipeline intelligence.",
+        "privacyPolicyURL": "https://grain.com/privacy-policy",
+        "shortDescription": "Your AI Meeting Data Layer",
+        "supportURL": "https://support.grain.com",
+        "termsOfServiceURL": "https://grain.com/terms",
+        "websiteURL": "https://grain.com",
+        "logo": "./assets/grain-icon.png",
+        "composerIcon": "./assets/grain-icon.png",
+        "brandColor": "#00B96C"
       }
     }
   }

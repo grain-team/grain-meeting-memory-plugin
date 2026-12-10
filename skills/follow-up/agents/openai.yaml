@@ -1,0 +1,5 @@
+interface:
+  display_name: "Follow Up"
+  short_description: "Turn Grain meetings into sendable work"
+  brand_color: "#00B96C"
+  default_prompt: "Use $follow-up to draft a customer follow-up from my recent Grain meeting."

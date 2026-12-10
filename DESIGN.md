@@ -37,7 +37,7 @@ The dogfood week exists to test this table. Investment is deliberately uneven:
 | 2 | Where-things-stand / catch-up | Real but episodic; slowest operation — defaults narrow and fast |
 | 2 | What-do-I-owe | Weekly; value is cross-meeting aggregation, dedup, staleness — not re-listing action items |
 | 3 | Prep | Overrated in every meeting-AI roadmap including ours; kept lean, delights when it fires |
-| 3 | Patterns / voice-of-customer | Narrow persona, quarterly; a mode of `what-did-we-say`, not a skill |
+| 3 | Patterns / voice-of-customer | Narrow persona, quarterly; scoped patterns are a mode of `what-did-we-say`, cross-customer research is `voice-of-customer` |
 | ? | Heads-up (ambient) | The dark horse: zero behavior change required; dogfood decides |
 
 If the week is all drafting and record questions, that's the submission story; the rest stays as description-level surface.
@@ -51,11 +51,12 @@ If the week is all drafting and record questions, that's the submission story; t
 | Between | `what-do-i-owe` | "What are my action items?" / "What did I promise?" |
 | Between | `where-things-stand` | "Where are we with Acme?" / "Catch me up" / "What did I miss?" |
 | Anytime | `what-did-we-say` | "What did we say about pricing?" / "Did she actually agree to that?" / "What keeps coming up?" |
+| Anytime | `voice-of-customer` | "What are customers saying about X?" / "This week's customer insights digest" |
 | Invisible | `heads-up` | None — checks Grain when your work names a person, account, or project; speaks only if material |
 
 Seams:
 
-- `what-did-we-say` absorbs source-finding, claim verification (per-claim verdicts: supported / contradicted / not found), and pattern questions (denominator discipline). Same trigger context, correctness standard, and output shape.
+- `what-did-we-say` absorbs source-finding, claim verification (per-claim verdicts: supported / contradicted / not found), and pattern questions scoped to named meetings, an account, or a project (denominator discipline). Same trigger context, correctness standard, and output shape. Cross-customer research hands off to `voice-of-customer`.
 - `follow-up` is the anchor and golden path: follow-up email is the front door; updates, briefs, decision logs, evidence packs, tickets, and clips/stories are output modes of the same skill.
 - `heads-up` is the differentiated experiment: consult the record unprompted, strict materiality bar, silence by default. Cut without ceremony if noisy.
 - Deferred to V2: document-level claim audit ("audit this PRD against the record"), interaction-general dossiers, a deterministic hook variant of heads-up if it under-fires.
@@ -87,6 +88,7 @@ So we don't re-litigate:
 - **July 6 — `ambient-recall` renamed `heads-up`.** Trigger rewritten to be evaluable from the message alone (the old "known person" wording required information the model can't have pre-check). Personal/social exclusion added after the eval suite caught an over-trigger on "birthday message for my coworker."
 - **July 6 — kept 6 skills.** Considered merging `prep-me` into `where-things-stand` for a tighter story; Jake called keep.
 - **July 7 — connector preflight added to retrieval playbook (step 0).** Cowork dogfood showed Claude declining to run the OAuth flow and telling the user to fix connector settings themselves. Clients trigger auth inline on an unauthenticated tool call, so the playbook now instructs: attempt one cheap call (`myself`) instead of assuming auth can't run; if no Grain tools exist at all, give the exact connect path and retry in-session. `heads-up` deliberately excluded — ambient checks fail silently, never pop auth prompts.
+- **November 30 — `voice-of-customer` added as a seventh skill.** The package published to ChatGPT already shipped it, with its own `customer-research` playbook, so it was ported here to keep one set of skills for every client. `what-did-we-say` keeps patterns scoped to named meetings, an account, or a project and hands cross-customer research off.
 
 ## Validation so far (July 6, live against production)
 
