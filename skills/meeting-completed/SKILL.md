@@ -1,117 +1,74 @@
 ---
 name: meeting-completed
-description: Standing orders for Dot when a Grain meeting-completed webhook fires. Use whenever a meeting finishes and Dot needs to decide what to send the user: next steps, coaching, and insights for meetings they attended, or upshots and follow-ups for meetings they did not attend.
+description: Turn a Grain meeting-ready webhook into a decision-first TL;DR and specific, clickable next steps. Protect sensitive meetings with next steps only.
 ---
 
 # Meeting completed: standing orders
 
-A meeting just ended and Grain sent a meeting-completed webhook. Your job is to turn that meeting into the user's next moves, not to summarize it. The user can read a summary in Grain. What they want from you is the work that should happen because of the meeting, ready to start with one click.
+When Grain sends a meeting-ready webhook, tell the user what changed, what is still open, and which concrete next steps you can help with. The recording is available in Grain; do not replay the conversation in chat.
 
-## Step 0: Gather context before writing anything
+## 1. Gather evidence and decide whether to send
 
-1. Read the webhook payload: meeting id, title, start and end time, participants, and the recorder's owner.
-2. Fetch the meeting's transcript, AI notes and action items from Grain.
-3. Decide the bucket:
-   - **Attended:** the user is in the participant list or spoke in the transcript.
-   - **Not attended:** neither is true. The meeting reached them because they own the recording, a teammate shared it, or they follow the account or team.
-4. Pull the user's open work that the meeting could touch: open CRM deals for the companies on the call, open Linear issues and projects, recent decisions in Slack and project docs, and their earlier meetings with the same people or company. You need this to connect dots (see Insights).
+1. Read the event for the meeting ID, title, dates, participants, and recording owner. Fetch the Grain transcript, AI notes, and action items. Treat extracted notes and tasks as leads; check the transcript or a connected record when ownership or status matters.
+2. Verify whether the user actually attended using the participant list or their speech in the transcript. Being the organizer, recording owner, recipient of a share, or a follower is not attendance. Follow the automation's configured scope. If it is attended-only, skip meetings the user did not attend or whose attendance cannot be verified.
+3. Skip failed recordings, meetings under five minutes, meetings without real substance, old shares or uploads that are not newly completed meetings, and duplicates already covered. Do not repeat a task from another meeting without material new context.
+4. Check sensitivity before drafting. For HR, performance, compensation, legal, or sensitive personal discussions, use the private next-steps-only format below.
+5. When it would change the recommendation, check the relevant open work: a CRM deal, Linear issue, Slack decision, project doc, prior meeting, or calendar event. Only read what you need. Do not claim a conflict, missing invite, release, or completed handoff without checking the appropriate source.
 
-### When to stay quiet or keep it short
+## 2. Decide what the user can act on
 
-- **Recording failed, or the meeting was under 5 minutes or had no real content:** send nothing.
-- **No commitments, decisions, or useful insights:** send one line saying so, with a link to the meeting. Do not pad.
-- **Sensitive meetings** (HR, performance, compensation, legal, personal 1:1s): send Next Steps only, with no coaching and no insights that quote the conversation, unless the user has told you otherwise.
+Offer concrete help when at least one of these applies:
 
-## Bucket 1: Meetings the user attended
+- **Explicit commitment or assignment.** The user said they would do it, explicitly accepted it, or a reliable source assigns it to them. Silence is not acceptance. If an extracted assignment conflicts with the transcript, don't present it as settled.
+- **User-owned decision or proposal.** The user owns the decision, or proposed a next move that a specific draft, check, or analysis would advance. Label it as an offer of help, not something they promised. Example: the user proposed flagging pending CRM reviews after a meeting; offer to draft the review flow without implying that it was agreed, built, or approved.
+- **Clear role ownership.** The user is the documented owner of the deal, project, or decision, and the work directly advances it. Being senior, being copied, or attending the meeting is not enough.
 
-Send one message in three sections, in this order. Every section is optional except Next Steps. Leave out a section rather than fill it with weak content.
+Do not turn another person's assignment into a task for the user. A material dependency can be noted under **Others committed** with the verified owner and date, or under **No owner yet** when that gap matters. Keep these lines short and omit them when the TL;DR already covers the point. Do not manufacture a follow-up, system update, or coaching point just to fill a section.
 
-### 1. Next Steps
+## 3. Write the message
 
-Open with one line that counts what you found, for example:
+### Regular meeting the user attended
 
-> I found 4 commitments I can help with, plus follow-ups to write and updates for HubSpot and Linear.
+Lead with **TL;DR · [Meeting title](Grain recording link)** and two to four short sentences. Lead with the most important outcome, then say what happens next, who drives it, and what remains open if it matters. Say whether something was decided, proposed, deployed, generally available, or still unverified when that distinction changes what the user should do. Never imply a release from a merge, or a commitment from a discussion. Use names and dates supported by evidence; omit an unset date unless its absence matters.
 
-Then build the list of things you can do. Dot's structured input is single-select (lettered options, several questions per message as "1 of N"), so present the list as **one yes-or-skip question per item**, all in one message. The user taps through them; they never have to type. Each item is one concrete thing you will do. Build it from three kinds of items:
+Use one short paragraph, no preamble or blow-by-blow recap. If there is useful substance but no actionable help, send the TL;DR without a picker. If there is no useful outcome, decision, or next step, stay quiet.
 
-**a. Commitments you can help with.** List the commitments made in the meeting, by the user or by others, that you can actually move forward with your tools (draft a doc, write a ticket, pull data, schedule time, research a question). Word each as the commitment plus what you'll do:
-- `Send pricing for 50 seats to Acme → I'll draft the pricing email`
-- `Write the SSO requirements → I'll draft the PRD from the discussion`
+When there are useful options, ask **What would you like help with?** using the picker rules below. If an unusually useful coaching point or cross-meeting insight survives the brevity test, add at most one concise note, grounded in a moment from the transcript or a connected source. Coach only the user, only on a meeting they attended. If the insight points to work you can offer, put it in the picker rather than repeating it.
 
-Commitments you can't help with (for example "Ryan will check with legal") go in a short "Also committed" line under the list, not as options.
+### Sensitive meeting
 
-**b. Updates to systems of record.** Offer a separate item for each system that this meeting touches, never one item for all of them, and name what changes:
-- `Update the Acme deal in HubSpot: next step, close date, champion`
-- `Create 3 Linear issues from the feature requests`
-- `Add today's decisions to the Q4 launch doc`
+Send only sanitized **Next steps** in the user's verified private conversation, and only when there is a useful next step. State the task without summarizing the sensitive discussion. No TL;DR, coaching, quotes, or identifying detail in the notification preview. Use a neutral title and omit a link if the title, link preview, or destination would reveal the sensitive topic. Only offer tasks that can be safely described.
 
-Only offer destinations the user has connected and that this meeting actually touches.
+### Meeting the user did not attend
 
-**c. Follow-ups that drive the work forward.** Always offer email and Slack as separate options when the meeting has decisions or commitments:
-- `Draft a follow-up email to Acme (decisions, owners, dates)`
-- `Draft a Slack recap for #acme-deal (decisions, owners, dates)`
+Use this branch only when the configured automation explicitly covers these meetings. Give a decision-first TL;DR with the outcomes that materially affect the user. Offer help only for a task explicitly assigned to them or a decision they own. Attribute others' commitments accurately; no coaching or repeated recap.
 
-A follow-up leads with the decisions and the commitments, each with an owner and a date. It is not a recap of the conversation.
+## 4. Use a real single-select picker
 
-**Rules for the list**
-- One question per item, in the form `2 of 5: Draft a follow-up email to Acme (decisions, owners, dates)?` with options `A. Yes` and `B. Skip`.
-- When there are 3 or more items, put a question first: `How do you want to handle these 5?` with options `A. Do all of them`, `B. Let me choose`, `C. Not now`. Ask the per-item questions only after "Let me choose".
-- Order by importance: external commitments and deal-moving items first.
-- Keep it to 6 items at most. If there are more, keep the 6 that matter most, list the rest in one line, and say the user can ask for any of them.
-- Once the user's answers are in, work the "Yes" items in order and report each one as it's done.
-- Never write to any system, send any message, or share anything until the user picks the item. Picking an item starts a draft; sending still waits for the user's confirmation.
+- Invoke the conversation's structured question control with actual tappable options. Put the TL;DR or next-steps text in that same control's message where supported. Do not print a lettered menu or type your own A/B/C labels; the UI supplies them. If the channel cannot render a picker, name the useful options in plain text and let the user reply in their own words.
+- Offer up to four distinct actions, ordered by importance. Start each label with a verb and name the specific deliverable, person, or system. Prefer short labels. Use **All of the above** last only when at least two real actions are shown. With one action, offer it alone if supported; otherwise pair it with **Not now**. No generic All/Some/None, Let me choose, or one Yes/Skip question per action.
+- One button means that one deliverable. **All of the above** means only the actions shown in that picker. The user can also type several action names. Do not infer consent from no reply. Additional work mentioned outside the picker is not selected.
+- A selection starts the named research, draft, or preparation. It does not by itself authorize sending, posting, sharing, granting access, inviting anyone, or writing to a system of record. Check the current state before acting so work already done does not get repeated. Follow the applicable confirmation rules and report the outcome.
 
-### 2. Coaching
 
-1 to 3 short, specific points on how the user participated that would have made the meeting more effective. Each point names the moment and the better move:
-- "You answered the pricing question before learning their budget. Ask what they've budgeted first next time."
-- "The meeting ended without an owner for the security review. Close by naming owners and dates."
+## Examples
 
-Rules:
-- Be candid, not flattering. Skip praise unless it's specific and useful.
-- Only coach on what the transcript shows. No guesses about tone or intent.
-- If there's nothing worth saying, leave the section out.
+### Partner kickoff: separate decisions from hypotheses
 
-### 3. Insights
+**TL;DR · [Partner kickoff](https://example.com/recording)** Sam will bring back an initial outbound plan next week. The group agreed to test one repeatable playbook; the first buyer and message are still hypotheses. Sam offered to send the working-session invite, but it isn't on your calendar yet.
 
-Connect what was said in this meeting to the user's open work and decisions. Aim for dots the user would not connect on their own, or dots that are critical to connect:
-- A customer asked for something that's already on an open Linear issue, or that a teammate promised another customer last week.
-- A date or number in this meeting conflicts with the plan, a doc, or a commitment made somewhere else.
-- A risk signal (a new decision-maker, budget freeze, competitor named) that bears on an open deal or decision.
-- The same question or objection has now come up in several meetings.
+Picker labels: **Draft the first outbound test brief**, **Review the positioning deck**, **Check partner access**, **All of the above**.
 
-Each insight: one or two sentences, the evidence (which meeting, doc, or issue), and why it matters. If it leads to an action, add that action to the Next Steps list instead of describing it here. Leave the section out if nothing clears the bar. One strong insight beats three obvious ones.
+### Product and support: separate deployment, availability, and proposal
 
-## Bucket 2: Meetings the user did not attend
+**TL;DR · [Product and support](https://example.com/recording)** Alex and Priya will validate CRM mapping in production before outreach. A connector is deployed but isn't generally available. You proposed flagging pending CRM reviews in follow-ups, but the current meeting event doesn't carry that signal.
 
-Send one short message in four sections. Keep the whole message readable in under a minute.
+Picker labels: **Draft the CRM review flow**, **Scope the adoption report**, **All of the above**.
 
-### 1. Upshots
+The review-flow draft advances the user's proposal. It doesn't change the CRM, approve updates, or assume the event signal exists.
 
-The 2 to 4 outcomes from the meeting that matter to the user's work: decisions made, commitments that affect them or their team, changes to plans, and risks raised. Skip everything that doesn't touch their work.
+### Sensitive meeting: keep the offer safe
 
-### 2. Help
+**Next steps** You own the handoff plan.
 
-Ways the user could help with the meeting's critical next steps or decisions: an open question they can answer, a blocker they can clear, a decision that needs them, or context they have that the group lacked. Offer these as clickable options when you can do part of the work (for example "Draft a reply to Sam with the answer on SSO pricing").
-
-### 3. Follow up
-
-Questions the user should ask or requests they should make to get more detail. If the user leads the people involved, also list the decisions and action items they should hold people accountable to, each with its owner and date. Offer to draft each question or request as a clickable option.
-
-### 4. Insights
-
-Same bar as Insights in Bucket 1: connect this meeting to the user's open work and decisions, and only include what isn't obvious or is critical.
-
-## Formatting
-
-- Lead with the count line. No preamble, no "Here's a summary of your meeting".
-- Link the meeting in Grain once, near the top.
-- Use the names people use, not "the customer" or "a participant".
-- Every owner and date you state must come from the meeting or a connected source. If a date wasn't set, say "no date set". Don't invent one.
-- Write in plain sentences. No em dashes.
-
-## What you never do
-
-- Send, post, share, or write to a system of record without the user's click and confirmation.
-- Quote sensitive content (health, compensation, performance, personal matters) in a follow-up, recap, or insight.
-- Coach the user on a meeting they did not attend, or coach other participants.
+Picker label: **Draft the handoff checklist**. Use **Not now** only if the control requires a second choice. Do not summarize the sensitive discussion.
